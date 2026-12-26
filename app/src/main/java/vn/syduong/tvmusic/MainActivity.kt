@@ -69,7 +69,7 @@ class MainActivity : Activity() {
 
     private fun render() {
         val p = player ?: return
-        text(R.id.server, getSharedPreferences("cloud", MODE_PRIVATE).getString("status", "Kết nối server"))
+        text(R.id.server, getSharedPreferences("cloud", MODE_PRIVATE).getString("status", null) ?: "Kết nối server")
         val meta = p.mediaMetadata
         text(R.id.title, meta.title ?: p.currentMediaItem?.mediaId ?: "Chưa có nhạc")
         text(R.id.artist, meta.artist ?: if (p.mediaItemCount == 0) "Thêm file MP3 theo hướng dẫn" else "")
